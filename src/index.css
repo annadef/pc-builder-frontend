@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-destructive-surface: var(--destructive-surface);
+    --color-destructive-surface-hover: var(--destructive-surface-hover);
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+    --color-warning-surface: var(--warning-surface);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-brick-cpu: var(--brick-cpu);
+    --color-brick-cpu-stud: var(--brick-cpu-stud);
+    --color-brick-gpu: var(--brick-gpu);
+    --color-brick-gpu-stud: var(--brick-gpu-stud);
+    --color-brick-ram: var(--brick-ram);
+    --color-brick-ram-stud: var(--brick-ram-stud);
+    --color-brick-motherboard: var(--brick-motherboard);
+    --color-brick-motherboard-stud: var(--brick-motherboard-stud);
+    --color-brick-brand: var(--brick-brand);
+    --color-brick-brand-stud: var(--brick-brand-stud);
+    --color-brick-storage: var(--brick-storage);
+    --color-brick-storage-stud: var(--brick-storage-stud);
+    --color-brick-psu: var(--brick-psu);
+    --color-brick-psu-stud: var(--brick-psu-stud);
+    --color-brick-case: var(--brick-case);
+    --color-brick-case-stud: var(--brick-case-stud);
+    --color-brick-cooling: var(--brick-cooling);
+    --color-brick-cooling-stud: var(--brick-cooling-stud);
+    --color-brick-empty: var(--brick-empty);
+    --color-brick-yellow: var(--brick-yellow);
+    --color-brick-yellow-foreground: var(--brick-yellow-foreground);
+    --shadow-brick-sm: var(--shadow-brick-sm);
+    --shadow-brick: var(--shadow-brick);
+    --shadow-brick-hover: var(--shadow-brick-hover);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(0.94 0.008 260);
+    --foreground: oklch(0.2 0.02 260);
+    --card: oklch(0.99 0.004 260);
+    --card-foreground: oklch(0.2 0.02 260);
+    --popover: oklch(0.99 0.004 260);
+    --popover-foreground: oklch(0.2 0.02 260);
+    --primary: oklch(0.52 0.14 155);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.92 0.02 95);
+    --secondary-foreground: oklch(0.25 0.02 260);
+    --muted: oklch(0.92 0.01 260);
+    --muted-foreground: oklch(0.48 0.02 260);
+    --accent: oklch(0.88 0.12 95);
+    --accent-foreground: oklch(0.25 0.02 260);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-surface: oklch(0.94 0.045 27);
+    --destructive-surface-hover: oklch(0.9 0.06 27);
+    --warning: oklch(0.58 0.13 75);
+    --warning-foreground: oklch(0.32 0.06 65);
+    --warning-surface: oklch(0.94 0.04 85);
+    --border: oklch(0.86 0.01 260);
+    --input: oklch(0.9 0.01 260);
+    --ring: oklch(0.52 0.14 155);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.875rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --brick-cpu: #e11d2e;
+    --brick-cpu-stud: #b81422;
+    --brick-gpu: #006cb7;
+    --brick-gpu-stud: #005694;
+    --brick-ram: #16a34a;
+    --brick-ram-stud: #15803d;
+    --brick-storage: #854d0e;
+    --brick-storage-stud: #713f12;
+    --brick-motherboard: #7c3aed;
+    --brick-motherboard-stud: #6d28d9;
+    --brick-case: #475569;
+    --brick-case-stud: #334155;
+    --brick-psu: #f97316;
+    --brick-psu-stud: #ea580c;
+    --brick-cooling: #0891b2;
+    --brick-cooling-stud: #0e7490;
+    --brick-brand: #00a651;
+    --brick-brand-stud: #008541;
+    --brick-empty: #ececec;
+    --brick-yellow: #ffcd00;
+    --brick-yellow-foreground: oklch(0.22 0.04 260);
+    --shadow-brick-sm: 2px 2px 0 0 rgb(0 0 0 / 0.14);
+    --shadow-brick: 4px 4px 0 0 rgb(0 0 0 / 0.18);
+    --shadow-brick-hover: 2px 2px 0 0 rgb(0 0 0 / 0.16);
+    --app-background-image: url('/background.jpg');
+    --app-background-overlay: oklch(0.97 0.006 260 / 0.42);
+    --app-hero-fog: radial-gradient(
+      ellipse 92% 78% at 50% 42%,
+      oklch(0.99 0.004 260 / 0.74),
+      transparent 78%
+    );
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.72 0.12 155);
+    --primary-foreground: oklch(0.15 0.02 155);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --destructive-surface: oklch(0.3 0.06 22);
+    --destructive-surface-hover: oklch(0.34 0.07 22);
+    --warning: oklch(0.78 0.11 85);
+    --warning-foreground: oklch(0.92 0.04 85);
+    --warning-surface: oklch(0.28 0.05 75);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.62 0.11 155);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+    --brick-empty: oklch(0.34 0.014 275);
+    --brick-yellow-foreground: oklch(0.16 0.03 260);
+    --app-background-overlay: oklch(0.145 0.012 260 / 0.52);
+    --app-hero-fog: radial-gradient(
+      ellipse 92% 78% at 50% 42%,
+      oklch(0.145 0.012 260 / 0.78),
+      transparent 78%
+    );
+}
+
+.dark .workbench-panel {
+  border-color: oklch(1 0 0 / 0.14);
+  box-shadow: 4px 4px 0 0 rgb(0 0 0 / 0.34);
+}
+
+.dark .workbench-panel__header {
+  border-color: oklch(1 0 0 / 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply text-foreground;
+    min-height: 100vh;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--app-background-overlay), var(--app-background-overlay)),
+      var(--app-background-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer utilities {
+  .app-background-hole {
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--app-background-overlay), var(--app-background-overlay)),
+      var(--app-background-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .dark .app-background-hole {
+    background-color: transparent;
+    background-image:
+      linear-gradient(var(--app-background-overlay), var(--app-background-overlay)),
+      var(--app-background-image);
+  }
+
+  .app-hero-fog {
+    background-image: var(--app-hero-fog);
+  }
+}
